@@ -1,0 +1,693 @@
+┌──(imp3dance㉿imp3dance)-[~]
+
+└─$ ip a
+
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+
+    inet 127.0.0.1/8 scope host lo
+
+       valid_lft forever preferred_lft forever
+
+    inet6 ::1/128 scope host noprefixroute 
+
+       valid_lft forever preferred_lft forever
+
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+
+    link/ether 08:00:27:66:d7:36 brd ff:ff:ff:ff:ff:ff
+
+    inet 192.168.1.83/24 brd 192.168.1.255 scope global dynamic noprefixroute eth0
+
+       valid_lft 85738sec preferred_lft 85738sec
+
+    inet6 2001:4451:725:4200:1adf:28f8:fed:d1fa/64 scope global temporary dynamic 
+
+       valid_lft 259112sec preferred_lft 85418sec
+
+    inet6 2001:4451:725:4200:a00:27ff:fe66:d736/64 scope global dynamic mngtmpaddr noprefixroute 
+
+       valid_lft 259112sec preferred_lft 172712sec
+
+    inet6 fe80::a00:27ff:fe66:d736/64 scope link noprefixroute 
+
+       valid_lft forever preferred_lft forever
+
+                                                                             
+
+┌──(imp3dance㉿imp3dance)-[~]
+
+└─$ ip route
+
+default via 192.168.1.1 dev eth0 proto dhcp src 192.168.1.83 metric 100 
+
+192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.83 metric 100 
+
+                                                                             
+
+┌──(imp3dance㉿imp3dance)-[~]
+
+└─$ ping -c 4 google.com
+
+PING google.com (2404:6800:4017:804::200e) 56 data bytes
+
+64 bytes from mnl08s02-in-x0e.1e100.net (2404:6800:4017:804::200e): icmp_seq=1 ttl=116 time=2.54 ms
+
+64 bytes from mnl08s02-in-x0e.1e100.net (2404:6800:4017:804::200e): icmp_seq=2 ttl=116 time=6.24 ms
+
+64 bytes from mnl08s02-in-x0e.1e100.net (2404:6800:4017:804::200e): icmp_seq=3 ttl=116 time=4.76 ms
+
+64 bytes from mnl08s02-in-x0e.1e100.net (2404:6800:4017:804::200e): icmp_seq=4 ttl=116 time=6.75 ms
+
+
+
+--- google.com ping statistics ---
+
+4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+
+rtt min/avg/max/mdev = 2.540/5.070/6.747/1.633 ms
+
+                                                                             
+
+┌──(imp3dance㉿imp3dance)-[~]
+
+└─$ nslookup google.com
+
+Server:         192.168.1.1
+
+Address:        192.168.1.1#53
+
+
+
+Non-authoritative answer:
+
+Name:   google.com
+
+Address: 142.251.221.14
+
+Name:   google.com
+
+Address: 2404:6800:4017:804::200e
+
+
+
+                                                                             
+
+┌──(imp3dance㉿imp3dance)-[~]
+
+└─$ traceroute google.com
+
+traceroute to google.com (2404:6800:4017:804::200e), 30 hops max, 80 byte packets
+
+ 1  2001:4451:86::e465 (2001:4451:86::e465)  3.913 ms  0.758 ms  1.652 ms
+
+ 2  2001:4450:10:181::1 (2001:4450:10:181::1)  7.211 ms  7.607 ms  8.094 ms
+
+ 3  2001:4450:10:181:: (2001:4450:10:181::)  5.568 ms  5.625 ms  5.416 ms
+
+ 4  2001:4450:4:6000::1 (2001:4450:4:6000::1)  5.324 ms  5.416 ms 2001:4450:4:6000::1b (2001:4450:4:6000::1b)  5.450 ms
+
+ 5  2001:4450:0:6000::56 (2001:4450:0:6000::56)  5.727 ms  6.873 ms *
+
+ 6  2001:4450:0:6000::9f (2001:4450:0:6000::9f)  5.657 ms *  4.318 ms
+
+ 7  2404:6800:81c1:80::1 (2404:6800:81c1:80::1)  4.072 ms 2404:6800:81c2::1 (2404:6800:81c2::1)  3.710 ms 2404:6800:832e::1 (2404:6800:832e::1)  2.666 ms
+
+ 8  2404:6800:81c2::1 (2404:6800:81c2::1)  4.421 ms 2404:6800:832e::1 (2404:6800:832e::1)  2.739 ms 2404:6800:81c2::1 (2404:6800:81c2::1)  4.139 ms
+
+ 9  2001:4860:0:1::6ca8 (2001:4860:0:1::6ca8)  3.455 ms 2001:4860:0:1::2f08 (2001:4860:0:1::2f08)  4.150 ms 2001:4860:0:1::2ea8 (2001:4860:0:1::2ea8)  5.479 ms
+
+10  mnl08s02-in-x0e.1e100.net (2404:6800:4017:804::200e)  2.741 ms  2.942 ms  2.667 ms
+
+                                                                             
+
+┌──(imp3dance㉿imp3dance)-[~]
+
+└─$ ss -tulnp
+
+Netid State  Recv-Q Send-Q                   Local Address:Port Peer Address:Port                                 Process                                 
+
+udp   UNCONN 0      0      [fe80::a00:27ff:fe66:d736]%eth0:546          [::]:*                                                                            
+
+                                                                             
+
+┌──(imp3dance㉿imp3dance)-[~]
+
+└─$ nmap scanme.nmap.org
+
+
+
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-05-18 12:11 +0800
+
+Nmap scan report for scanme.nmap.org (45.33.32.156)
+
+Host is up (0.17s latency).
+
+Other addresses for scanme.nmap.org (not scanned): 2600:3c01::f03c:91ff:fe18:bb2f
+
+Not shown: 995 closed tcp ports (reset)
+
+PORT      STATE    SERVICE
+
+22/tcp    open     ssh
+
+25/tcp    filtered smtp
+
+80/tcp    open     http
+
+9929/tcp  open     nping-echo
+
+31337/tcp open     Elite
+
+
+
+Nmap done: 1 IP address (1 host up) scanned in 4.47 seconds
+
+                                                                             
+
+┌──(imp3dance㉿imp3dance)-[~]
+
+└─$ tcpdump -D
+
+1.eth0 [Up, Running, Connected]
+
+2.any (Pseudo-device that captures on all interfaces) [Up, Running]
+
+3.lo [Up, Running, Loopback]
+
+4.bluetooth-monitor (Bluetooth Linux Monitor) [Wireless]
+
+5.nflog (Linux netfilter log (NFLOG) interface) [none]
+
+6.nfqueue (Linux netfilter queue (NFQUEUE) interface) [none]
+
+7.dbus-system (D-Bus system bus) [none]
+
+8.dbus-session (D-Bus session bus) [none]
+
+                                                                             
+
+┌──(imp3dance㉿imp3dance)-[~]
+
+└─$ sudo tcpdump -i eth0
+
+[sudo] password for imp3dance: 
+
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+
+listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+
+12:12:23.839581 IP 192.168.1.12.mdns > mdns.mcast.net.mdns: 0*- [0q] 8/0/5 (Cache flush) PTR Android.local., (Cache flush) PTR Android.local., (Cache flush) PTR Android.local., (Cache flush) PTR Android.local., (Cache flush) A 192.168.1.12, (Cache flush) AAAA fe80::b864:7cff:fe08:bfb8, (Cache flush) AAAA 2001:4451:725:4200:3817:841b:1eeb:a64e, (Cache flush) AAAA 2001:4451:725:4200:b864:7cff:fe08:bfb8 (462)
+
+12:12:23.840002 IP6 fe80::b864:7cff:fe08:bfb8.mdns > ff02::fb.mdns: 0*- [0q] 8/0/5 (Cache flush) PTR Android.local., (Cache flush) PTR Android.local., (Cache flush) PTR Android.local., (Cache flush) PTR Android.local., (Cache flush) A 192.168.1.12, (Cache flush) AAAA fe80::b864:7cff:fe08:bfb8, (Cache flush) AAAA 2001:4451:725:4200:3817:841b:1eeb:a64e, (Cache flush) AAAA 2001:4451:725:4200:b864:7cff:fe08:bfb8 (462)
+
+12:12:23.914705 IP 192.168.1.83.47776 > 192.168.1.1.domain: 56737+ PTR? 251.0.0.224.in-addr.arpa. (42)
+
+12:12:23.921269 IP 192.168.1.1.domain > 192.168.1.83.47776: 56737 1/0/0 PTR mdns.mcast.net. (70)
+
+12:12:23.921372 IP 192.168.1.83.34822 > 192.168.1.1.domain: 42622+ PTR? 12.1.168.192.in-addr.arpa. (43)
+
+12:12:23.924834 IP 192.168.1.1.domain > 192.168.1.83.34822: 42622 NXDomain 0/1/0 (92)
+
+12:12:23.924970 IP 192.168.1.83.37949 > 192.168.1.1.domain: 30811+ PTR? b.f.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa. (90)
+
+12:12:23.928140 IP 192.168.1.1.domain > 192.168.1.83.37949: 30811 NXDomain 0/1/0 (154)
+
+12:12:23.928210 IP 192.168.1.83.49173 > 192.168.1.1.domain: 6191+ PTR? 8.b.f.b.8.0.e.f.f.f.c.7.4.6.8.b.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa. (90)
+
+12:12:23.933049 IP 192.168.1.1.domain > 192.168.1.83.49173: 6191 NXDomain 0/1/0 (154)
+
+12:12:24.014102 IP 192.168.1.83.53378 > 192.168.1.1.domain: 27320+ PTR? 1.1.168.192.in-addr.arpa. (42)
+
+12:12:24.017583 IP 192.168.1.1.domain > 192.168.1.83.53378: 27320 NXDomain 0/1/0 (91)
+
+12:12:24.017681 IP 192.168.1.83.60186 > 192.168.1.1.domain: 17195+ PTR? 83.1.168.192.in-addr.arpa. (43)
+
+12:12:24.022698 IP 192.168.1.1.domain > 192.168.1.83.60186: 17195 NXDomain 0/1/0 (92)
+
+12:12:28.217952 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ff90:f29d: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:1162:5f72:6990:f29d, length 32
+
+12:12:28.315039 IP 192.168.1.83.43297 > 192.168.1.1.domain: 32323+ PTR? d.9.2.f.0.9.f.f.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa. (90)
+
+12:12:28.320358 IP 192.168.1.1.domain > 192.168.1.83.43297: 32323 NXDomain 0/1/0 (154)
+
+12:12:28.320481 IP 192.168.1.83.49452 > 192.168.1.1.domain: 24857+ PTR? 3.7.8.e.2.7.e.f.f.f.6.5.3.9.a.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa. (90)
+
+12:12:28.324711 IP 192.168.1.1.domain > 192.168.1.83.49452: 24857 NXDomain 0/1/0 (154)
+
+12:12:28.324802 IP 192.168.1.83.57111 > 192.168.1.1.domain: 37994+ PTR? d.9.2.f.0.9.9.6.2.7.f.5.2.6.1.1.0.0.2.4.5.2.7.0.1.5.4.4.1.0.0.2.ip6.arpa. (90)
+
+12:12:28.330616 IP 192.168.1.1.domain > 192.168.1.83.57111: 37994 NXDomain 0/1/0 (178)
+
+12:12:30.057716 ARP, Request who-has 192.168.1.1 tell 192.168.1.8, length 46
+
+12:12:30.114728 IP 192.168.1.83.55851 > 192.168.1.1.domain: 34875+ PTR? 8.1.168.192.in-addr.arpa. (42)
+
+12:12:30.118170 IP 192.168.1.1.domain > 192.168.1.83.55851: 34875 NXDomain 0/1/0 (91)
+
+12:12:33.494782 ARP, Request who-has 192.168.1.1 tell 192.168.1.83, length 28
+
+12:12:33.495296 ARP, Reply 192.168.1.1 is-at 08:93:56:72:e8:73 (oui Unknown), length 46
+
+12:12:35.796948 IP 192.168.1.10.59381 > 239.255.255.250.1900: UDP, length 170
+
+12:12:35.815114 IP 192.168.1.83.50742 > 192.168.1.1.domain: 59472+ PTR? 250.255.255.239.in-addr.arpa. (46)
+
+12:12:35.819025 IP 192.168.1.1.domain > 192.168.1.83.50742: 59472 NXDomain 0/1/0 (103)
+
+12:12:35.819123 IP 192.168.1.83.35266 > 192.168.1.1.domain: 33541+ PTR? 10.1.168.192.in-addr.arpa. (43)
+
+12:12:35.823318 IP 192.168.1.1.domain > 192.168.1.83.35266: 33541 NXDomain 0/1/0 (92)
+
+12:12:36.797108 IP 192.168.1.10.59381 > 239.255.255.250.1900: UDP, length 170
+
+12:12:37.062258 IP6 fe80::1 > ff02::1:ff04:d7ad: ICMP6, neighbor solicitation, who has fe80::a083:d0ff:fe04:d7ad, length 32
+
+12:12:37.114425 IP 192.168.1.83.52518 > 192.168.1.1.domain: 15969+ PTR? d.a.7.d.4.0.f.f.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa. (90)
+
+12:12:37.122233 IP 192.168.1.1.domain > 192.168.1.83.52518: 15969 NXDomain 0/1/0 (154)
+
+12:12:37.122382 IP 192.168.1.83.37337 > 192.168.1.1.domain: 18252+ PTR? 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa. (90)
+
+12:12:37.125584 IP 192.168.1.1.domain > 192.168.1.83.37337: 18252 NXDomain 0/1/0 (154)
+
+12:12:37.125678 IP 192.168.1.83.37298 > 192.168.1.1.domain: 62939+ PTR? d.a.7.d.4.0.e.f.f.f.0.d.3.8.0.a.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa. (90)
+
+12:12:37.130570 IP 192.168.1.1.domain > 192.168.1.83.37298: 62939 NXDomain 0/1/0 (154)
+
+12:12:37.797575 IP 192.168.1.10.59381 > 239.255.255.250.1900: UDP, length 170
+
+12:12:37.898390 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffbb:4392: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:f177:e66e:afbb:4392, length 32
+
+12:12:37.914736 IP 192.168.1.83.33362 > 192.168.1.1.domain: 14695+ PTR? 2.9.3.4.b.b.f.f.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa. (90)
+
+12:12:37.916280 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffc2:da29: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3024:53f2:77c2:da29, length 32
+
+12:12:37.923788 IP 192.168.1.1.domain > 192.168.1.83.33362: 14695 NXDomain 0/1/0 (154)
+
+12:12:37.923898 IP 192.168.1.83.47257 > 192.168.1.1.domain: 56212+ PTR? 2.9.3.4.b.b.f.a.e.6.6.e.7.7.1.f.0.0.2.4.5.2.7.0.1.5.4.4.1.0.0.2.ip6.arpa. (90)
+
+12:12:37.928596 IP 192.168.1.1.domain > 192.168.1.83.47257: 56212 NXDomain 0/1/0 (178)
+
+12:12:38.014163 IP 192.168.1.83.58428 > 192.168.1.1.domain: 47984+ PTR? 9.2.a.d.2.c.f.f.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa. (90)
+
+12:12:38.021767 IP 192.168.1.1.domain > 192.168.1.83.58428: 47984 NXDomain 0/1/0 (154)
+
+12:12:38.021877 IP 192.168.1.83.34500 > 192.168.1.1.domain: 47076+ PTR? 9.2.a.d.2.c.7.7.2.f.3.5.4.2.0.3.0.0.2.4.5.2.7.0.1.5.4.4.1.0.0.2.ip6.arpa. (90)
+
+12:12:38.027897 IP 192.168.1.1.domain > 192.168.1.83.34500: 47076 NXDomain 0/1/0 (178)
+
+12:12:38.348594 IP6 fe80::1 > ff02::1:fff9:aec1: ICMP6, neighbor solicitation, who has fe80::183b:f4db:c7f9:aec1, length 32
+
+12:12:38.359506 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:fffe:50de: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:5db:4ac:e2fe:50de, length 32
+
+12:12:38.414735 IP 192.168.1.83.55519 > 192.168.1.1.domain: 16760+ PTR? 1.c.e.a.9.f.f.f.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa. (90)
+
+12:12:38.420194 IP 192.168.1.1.domain > 192.168.1.83.55519: 16760 NXDomain 0/1/0 (154)
+
+12:12:38.420341 IP 192.168.1.83.44718 > 192.168.1.1.domain: 22053+ PTR? 1.c.e.a.9.f.7.c.b.d.4.f.b.3.8.1.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa. (90)
+
+12:12:38.425802 IP 192.168.1.1.domain > 192.168.1.83.44718: 22053 NXDomain 0/1/0 (154)
+
+12:12:38.426005 IP 192.168.1.83.44266 > 192.168.1.1.domain: 56412+ PTR? e.d.0.5.e.f.f.f.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa. (90)
+
+12:12:38.430432 IP 192.168.1.1.domain > 192.168.1.83.44266: 56412 NXDomain 0/1/0 (154)
+
+12:12:38.430538 IP 192.168.1.83.53960 > 192.168.1.1.domain: 35828+ PTR? e.d.0.5.e.f.2.e.c.a.4.0.b.d.5.0.0.0.2.4.5.2.7.0.1.5.4.4.1.0.0.2.ip6.arpa. (90)
+
+12:12:38.436013 IP 192.168.1.1.domain > 192.168.1.83.53960: 35828 NXDomain 0/1/0 (178)
+
+12:12:38.797878 IP 192.168.1.10.59381 > 239.255.255.250.1900: UDP, length 170
+
+12:12:38.902601 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffbb:4392: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:f177:e66e:afbb:4392, length 32
+
+12:12:38.912476 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffc2:da29: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3024:53f2:77c2:da29, length 32
+
+12:12:39.037452 IP6 fe80::1 > 2001:4451:725:4200:885e:5edf:4d37:d949: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:885e:5edf:4d37:d949, length 32
+
+12:12:39.037452 IP6 fe80::1 > 2001:4451:725:4200:885e:5edf:4d37:d949: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:885e:5edf:4d37:d949, length 32
+
+12:12:39.037452 IP6 fe80::1 > 2001:4451:725:4200:144a:d4c2:f948:9a57: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:144a:d4c2:f948:9a57, length 32
+
+12:12:39.037452 IP6 fe80::1 > 2001:4451:725:4200:144a:d4c2:f948:9a57: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:144a:d4c2:f948:9a57, length 32
+
+12:12:39.037452 IP6 fe80::1 > 2001:4451:725:4200:b08:7b60:a0f5:2a6f: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:b08:7b60:a0f5:2a6f, length 32
+
+12:12:39.037453 IP6 fe80::1 > 2001:4451:725:4200:b08:7b60:a0f5:2a6f: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:b08:7b60:a0f5:2a6f, length 32
+
+12:12:39.037453 IP6 fe80::1 > 2001:4451:725:4200:a00:27ff:fe66:d736: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:a00:27ff:fe66:d736, length 32
+
+12:12:39.037453 IP6 fe80::1 > 2001:4451:725:4200:a00:27ff:fe66:d736: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:a00:27ff:fe66:d736, length 32
+
+12:12:39.037499 IP6 2001:4451:725:4200:a00:27ff:fe66:d736 > fe80::1: ICMP6, neighbor advertisement, tgt is 2001:4451:725:4200:a00:27ff:fe66:d736, length 24
+
+12:12:39.037515 IP6 2001:4451:725:4200:a00:27ff:fe66:d736 > fe80::1: ICMP6, neighbor advertisement, tgt is 2001:4451:725:4200:a00:27ff:fe66:d736, length 24
+
+12:12:39.037526 IP6 fe80::1 > fe80::a00:27ff:fe66:d736: ICMP6, neighbor solicitation, who has fe80::a00:27ff:fe66:d736, length 32
+
+12:12:39.037526 IP6 fe80::1 > 2001:4451:725:4200:1adf:28f8:fed:d1fa: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:1adf:28f8:fed:d1fa, length 32
+
+12:12:39.037526 IP6 fe80::1 > 2001:4451:725:4200:1adf:28f8:fed:d1fa: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:1adf:28f8:fed:d1fa, length 32
+
+12:12:39.037526 IP6 fe80::1 > fe80::a00:27ff:fe66:d736: ICMP6, neighbor solicitation, who has fe80::a00:27ff:fe66:d736, length 32
+
+12:12:39.037532 IP6 fe80::a00:27ff:fe66:d736 > fe80::1: ICMP6, neighbor advertisement, tgt is fe80::a00:27ff:fe66:d736, length 24
+
+12:12:39.037539 IP6 2001:4451:725:4200:1adf:28f8:fed:d1fa > fe80::1: ICMP6, neighbor advertisement, tgt is 2001:4451:725:4200:1adf:28f8:fed:d1fa, length 24
+
+12:12:39.037545 IP6 2001:4451:725:4200:1adf:28f8:fed:d1fa > fe80::1: ICMP6, neighbor advertisement, tgt is 2001:4451:725:4200:1adf:28f8:fed:d1fa, length 24
+
+12:12:39.037552 IP6 fe80::a00:27ff:fe66:d736 > fe80::1: ICMP6, neighbor advertisement, tgt is fe80::a00:27ff:fe66:d736, length 24
+
+12:12:39.114271 IP 192.168.1.83.54021 > 192.168.1.1.domain: 23126+ PTR? 9.4.9.d.7.3.d.4.f.d.e.5.e.5.8.8.0.0.2.4.5.2.7.0.1.5.4.4.1.0.0.2.ip6.arpa. (90)
+
+12:12:39.119149 IP 192.168.1.1.domain > 192.168.1.83.54021: 23126 NXDomain 0/1/0 (178)
+
+12:12:39.119473 IP 192.168.1.83.36917 > 192.168.1.1.domain: 45948+ PTR? 7.5.a.9.8.4.9.f.2.c.4.d.a.4.4.1.0.0.2.4.5.2.7.0.1.5.4.4.1.0.0.2.ip6.arpa. (90)
+
+12:12:39.124244 IP 192.168.1.1.domain > 192.168.1.83.36917: 45948 NXDomain 0/1/0 (178)
+
+12:12:39.124487 IP 192.168.1.83.45648 > 192.168.1.1.domain: 42607+ PTR? f.6.a.2.5.f.0.a.0.6.b.7.8.0.b.0.0.0.2.4.5.2.7.0.1.5.4.4.1.0.0.2.ip6.arpa. (90)
+
+12:12:39.129359 IP 192.168.1.1.domain > 192.168.1.83.45648: 42607 NXDomain 0/1/0 (178)
+
+12:12:39.129611 IP 192.168.1.83.60131 > 192.168.1.1.domain: 43716+ PTR? 6.3.7.d.6.6.e.f.f.f.7.2.0.0.a.0.0.0.2.4.5.2.7.0.1.5.4.4.1.0.0.2.ip6.arpa. (90)
+
+12:12:39.134234 IP 192.168.1.1.domain > 192.168.1.83.60131: 43716 NXDomain 0/1/0 (178)
+
+12:12:39.134495 IP 192.168.1.83.39776 > 192.168.1.1.domain: 52707+ PTR? 6.3.7.d.6.6.e.f.f.f.7.2.0.0.a.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa. (90)
+
+12:12:39.140879 IP 192.168.1.1.domain > 192.168.1.83.39776: 52707 NXDomain 0/1/0 (154)
+
+12:12:39.141226 IP 192.168.1.83.42106 > 192.168.1.1.domain: 25378+ PTR? a.f.1.d.d.e.f.0.8.f.8.2.f.d.a.1.0.0.2.4.5.2.7.0.1.5.4.4.1.0.0.2.ip6.arpa. (90)
+
+12:12:39.147444 IP 192.168.1.1.domain > 192.168.1.83.42106: 25378 NXDomain 0/1/0 (178)
+
+12:12:39.166500 IP6 fe80::1 > ff02::1:ff2b:722e: ICMP6, neighbor solicitation, who has fe80::cfe:f69c:262b:722e, length 32
+
+12:12:39.180623 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ff22:48c3: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:eb:aba:6c22:48c3, length 32
+
+12:12:39.214398 IP 192.168.1.83.59926 > 192.168.1.1.domain: 37793+ PTR? e.2.2.7.b.2.f.f.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa. (90)
+
+12:12:39.222800 IP 192.168.1.1.domain > 192.168.1.83.59926: 37793 NXDomain 0/1/0 (154)
+
+12:12:39.222951 IP 192.168.1.83.32794 > 192.168.1.1.domain: 33530+ PTR? e.2.2.7.b.2.6.2.c.9.6.f.e.f.c.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa. (90)
+
+12:12:39.227405 IP 192.168.1.1.domain > 192.168.1.83.32794: 33530 NXDomain 0/1/0 (154)
+
+12:12:39.227637 IP 192.168.1.83.49559 > 192.168.1.1.domain: 34896+ PTR? 3.c.8.4.2.2.f.f.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa. (90)
+
+12:12:39.233238 IP 192.168.1.1.domain > 192.168.1.83.49559: 34896 NXDomain 0/1/0 (154)
+
+12:12:39.233428 IP 192.168.1.83.59663 > 192.168.1.1.domain: 44977+ PTR? 3.c.8.4.2.2.c.6.a.b.a.0.b.e.0.0.0.0.2.4.5.2.7.0.1.5.4.4.1.0.0.2.ip6.arpa. (90)
+
+12:12:39.238118 IP 192.168.1.1.domain > 192.168.1.83.59663: 44977 NXDomain 0/1/0 (178)
+
+12:12:39.487035 IP6 fe80::1 > ip6-allnodes: ICMP6, router advertisement, length 32
+
+12:12:39.902228 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffbb:4392: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:f177:e66e:afbb:4392, length 32
+
+12:12:39.912155 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffc2:da29: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3024:53f2:77c2:da29, length 32
+
+12:12:40.316016 IP6 fe80::73fe:db62:4432:9f7c > ff02::1:ff00:1: ICMP6, neighbor solicitation, who has fe80::1, length 32
+
+12:12:40.414408 IP 192.168.1.83.46951 > 192.168.1.1.domain: 48782+ PTR? 1.0.0.0.0.0.f.f.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa. (90)
+
+12:12:40.419845 IP 192.168.1.1.domain > 192.168.1.83.46951: 48782 NXDomain 0/1/0 (154)
+
+12:12:40.419958 IP 192.168.1.83.41553 > 192.168.1.1.domain: 12788+ PTR? c.7.f.9.2.3.4.4.2.6.b.d.e.f.3.7.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa. (90)
+
+12:12:40.426336 IP 192.168.1.1.domain > 192.168.1.83.41553: 12788 NXDomain 0/1/0 (154)
+
+12:12:40.913277 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffbb:4392: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:f177:e66e:afbb:4392, length 32
+
+12:12:40.942560 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffc2:da29: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3024:53f2:77c2:da29, length 32
+
+12:12:41.911697 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffbb:4392: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:f177:e66e:afbb:4392, length 32
+
+12:12:41.941666 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffc2:da29: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3024:53f2:77c2:da29, length 32
+
+12:12:42.911395 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffbb:4392: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:f177:e66e:afbb:4392, length 32
+
+12:12:42.941838 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffc2:da29: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3024:53f2:77c2:da29, length 32
+
+12:12:54.575732 IP 192.168.1.38.mdns > mdns.mcast.net.mdns: 0 [3q] PTR (QU)? _rdlink._tcp.local. PTR (QU)? _companion-link._tcp.local. PTR (QU)? lb._dns-sd._udp.local. (80)
+
+12:12:54.575838 IP6 fe80::10d0:c1bd:8868:5df7.mdns > ff02::fb.mdns: 0 [3q] PTR (QU)? _rdlink._tcp.local. PTR (QU)? _companion-link._tcp.local. PTR (QU)? lb._dns-sd._udp.local. (80)
+
+12:12:54.614317 IP 192.168.1.83.46894 > 192.168.1.1.domain: 2301+ PTR? 38.1.168.192.in-addr.arpa. (43)
+
+12:12:54.618148 IP 192.168.1.1.domain > 192.168.1.83.46894: 2301 NXDomain 0/1/0 (92)
+
+12:12:54.618300 IP 192.168.1.83.44645 > 192.168.1.1.domain: 31021+ PTR? 7.f.d.5.8.6.8.8.d.b.1.c.0.d.0.1.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa. (90)
+
+12:12:54.622868 IP 192.168.1.1.domain > 192.168.1.83.44645: 31021 NXDomain 0/1/0 (154)
+
+12:12:55.577429 IP 192.168.1.38.mdns > mdns.mcast.net.mdns: 0 [3q] PTR (QM)? _rdlink._tcp.local. PTR (QM)? _companion-link._tcp.local. PTR (QM)? lb._dns-sd._udp.local. (80)
+
+12:12:55.577902 IP6 fe80::10d0:c1bd:8868:5df7.mdns > ff02::fb.mdns: 0 [3q] PTR (QM)? _rdlink._tcp.local. PTR (QM)? _companion-link._tcp.local. PTR (QM)? lb._dns-sd._udp.local. (80)
+
+12:12:58.583299 IP 192.168.1.38.mdns > mdns.mcast.net.mdns: 0 [3q] PTR (QM)? _rdlink._tcp.local. PTR (QM)? _companion-link._tcp.local. PTR (QM)? lb._dns-sd._udp.local. (80)
+
+12:12:58.583494 IP6 fe80::10d0:c1bd:8868:5df7.mdns > ff02::fb.mdns: 0 [3q] PTR (QM)? _rdlink._tcp.local. PTR (QM)? _companion-link._tcp.local. PTR (QM)? lb._dns-sd._udp.local. (80)
+
+12:13:07.602271 IP 192.168.1.38.mdns > mdns.mcast.net.mdns: 0 [3q] PTR (QM)? _rdlink._tcp.local. PTR (QM)? _companion-link._tcp.local. PTR (QM)? lb._dns-sd._udp.local. (80)
+
+12:13:07.602677 IP6 fe80::10d0:c1bd:8868:5df7.mdns > ff02::fb.mdns: 0 [3q] PTR (QM)? _rdlink._tcp.local. PTR (QM)? _companion-link._tcp.local. PTR (QM)? lb._dns-sd._udp.local. (80)
+
+12:13:25.229867 IP6 fe80::1 > ip6-allnodes: ICMP6, router advertisement, length 88
+
+12:13:25.239352 IP6 fe80::a00:27ff:fe66:d736 > ff02::16: HBH ICMP6, multicast listener report v2, 2 group record(s), length 48
+
+12:13:25.316400 IP 192.168.1.83.58970 > 192.168.1.1.domain: 40449+ PTR? 6.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa. (90)
+
+12:13:25.320785 IP 192.168.1.1.domain > 192.168.1.83.58970: 40449 NXDomain 0/1/0 (154)
+
+12:13:25.482760 IP6 fe80::73fe:db62:4432:9f7c > ff02::1:ff00:1: ICMP6, neighbor solicitation, who has fe80::1, length 32
+
+12:13:26.231164 IP6 fe80::a00:27ff:fe66:d736 > ff02::16: HBH ICMP6, multicast listener report v2, 2 group record(s), length 48
+
+12:13:26.318942 ARP, Request who-has 192.168.1.83 tell 192.168.1.1, length 46
+
+12:13:26.318955 ARP, Reply 192.168.1.83 is-at 08:00:27:66:d7:36 (oui Unknown), length 28
+
+12:13:30.327023 ARP, Request who-has 192.168.1.1 tell 192.168.1.83, length 28
+
+12:13:30.327539 ARP, Reply 192.168.1.1 is-at 08:93:56:72:e8:73 (oui Unknown), length 46
+
+12:13:34.663973 IP 192.168.1.38.mdns > mdns.mcast.net.mdns: 0 [3q] PTR (QM)? _rdlink._tcp.local. PTR (QM)? _companion-link._tcp.local. PTR (QM)? lb._dns-sd._udp.local. (80)
+
+12:13:34.672061 IP6 fe80::10d0:c1bd:8868:5df7.mdns > ff02::fb.mdns: 0 [3q] PTR (QM)? _rdlink._tcp.local. PTR (QM)? _companion-link._tcp.local. PTR (QM)? lb._dns-sd._udp.local. (80)
+
+12:14:35.799234 IP 192.168.1.10.49695 > 239.255.255.250.1900: UDP, length 170
+
+12:14:36.799382 IP 192.168.1.10.49695 > 239.255.255.250.1900: UDP, length 170
+
+12:14:37.799810 IP 192.168.1.10.49695 > 239.255.255.250.1900: UDP, length 170
+
+12:14:38.800011 IP 192.168.1.10.49695 > 239.255.255.250.1900: UDP, length 170
+
+12:14:55.822425 IP 192.168.1.38.mdns > mdns.mcast.net.mdns: 0 [3q] PTR (QM)? _rdlink._tcp.local. PTR (QM)? _companion-link._tcp.local. PTR (QM)? lb._dns-sd._udp.local. (80)
+
+12:14:55.822822 IP6 fe80::10d0:c1bd:8868:5df7.mdns > ff02::fb.mdns: 0 [3q] PTR (QM)? _rdlink._tcp.local. PTR (QM)? _companion-link._tcp.local. PTR (QM)? lb._dns-sd._udp.local. (80)
+
+12:16:08.622330 IP 192.168.1.83.36755 > time.cloudflare.com.ntp: NTPv4, Client, length 48
+
+12:16:08.624616 IP time.cloudflare.com.ntp > 192.168.1.83.36755: NTPv4, Server, length 48
+
+12:16:08.714501 IP 192.168.1.83.57141 > 192.168.1.1.domain: 44456+ PTR? 1.200.159.162.in-addr.arpa. (44)
+
+12:16:08.719022 IP 192.168.1.1.domain > 192.168.1.83.57141: 44456 1/0/0 PTR time.cloudflare.com. (77)
+
+12:16:13.657633 ARP, Request who-has 192.168.1.1 tell 192.168.1.83, length 28
+
+12:16:13.658195 ARP, Reply 192.168.1.1 is-at 08:93:56:72:e8:73 (oui Unknown), length 46
+
+12:16:35.800858 IP 192.168.1.10.51577 > 239.255.255.250.1900: UDP, length 170
+
+12:16:36.800982 IP 192.168.1.10.51577 > 239.255.255.250.1900: UDP, length 170
+
+12:16:37.801330 IP 192.168.1.10.51577 > 239.255.255.250.1900: UDP, length 170
+
+12:16:38.801899 IP 192.168.1.10.51577 > 239.255.255.250.1900: UDP, length 170
+
+12:17:54.747143 IP6 fe80::a93:56ff:fe72:e873 > 2001:4451:725:4200:a00:27ff:fe66:d736: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:a00:27ff:fe66:d736, length 32
+
+12:17:54.747201 IP6 2001:4451:725:4200:a00:27ff:fe66:d736 > fe80::a93:56ff:fe72:e873: ICMP6, neighbor advertisement, tgt is 2001:4451:725:4200:a00:27ff:fe66:d736, length 24
+
+12:17:54.753181 IP6 fe80::a93:56ff:fe72:e873 > 2001:4451:725:4200:1adf:28f8:fed:d1fa: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:1adf:28f8:fed:d1fa, length 32
+
+12:17:54.753198 IP6 2001:4451:725:4200:1adf:28f8:fed:d1fa > fe80::a93:56ff:fe72:e873: ICMP6, neighbor advertisement, tgt is 2001:4451:725:4200:1adf:28f8:fed:d1fa, length 24
+
+12:17:59.894661 IP6 fe80::a00:27ff:fe66:d736 > fe80::a93:56ff:fe72:e873: ICMP6, neighbor solicitation, who has fe80::a93:56ff:fe72:e873, length 32
+
+12:17:59.895391 IP6 fe80::a93:56ff:fe72:e873 > fe80::a00:27ff:fe66:d736: ICMP6, neighbor advertisement, tgt is fe80::a93:56ff:fe72:e873, length 24
+
+12:18:04.884258 IP6 fe80::a93:56ff:fe72:e873 > fe80::a00:27ff:fe66:d736: ICMP6, neighbor solicitation, who has fe80::a00:27ff:fe66:d736, length 32
+
+12:18:04.884297 IP6 fe80::a00:27ff:fe66:d736 > fe80::a93:56ff:fe72:e873: ICMP6, neighbor advertisement, tgt is fe80::a00:27ff:fe66:d736, length 24
+
+12:18:35.803289 IP 192.168.1.10.54674 > 239.255.255.250.1900: UDP, length 170
+
+12:18:36.804040 IP 192.168.1.10.54674 > 239.255.255.250.1900: UDP, length 170
+
+12:18:37.056084 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffeb:a64e: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3817:841b:1eeb:a64e, length 32
+
+12:18:37.114438 IP 192.168.1.83.58329 > 192.168.1.1.domain: 22883+ PTR? e.4.6.a.b.e.f.f.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.2.0.f.f.ip6.arpa. (90)
+
+12:18:37.122302 ARP, Request who-has 192.168.1.83 tell 192.168.1.1, length 46
+
+12:18:37.122315 ARP, Reply 192.168.1.83 is-at 08:00:27:66:d7:36 (oui Unknown), length 28
+
+12:18:37.122890 IP 192.168.1.1.domain > 192.168.1.83.58329: 22883 NXDomain 0/1/0 (154)
+
+12:18:37.123018 IP 192.168.1.83.45022 > 192.168.1.1.domain: 42789+ PTR? e.4.6.a.b.e.e.1.b.1.4.8.7.1.8.3.0.0.2.4.5.2.7.0.1.5.4.4.1.0.0.2.ip6.arpa. (90)
+
+12:18:37.128522 IP 192.168.1.1.domain > 192.168.1.83.45022: 42789 NXDomain 0/1/0 (178)
+
+12:18:37.804497 IP 192.168.1.10.54674 > 239.255.255.250.1900: UDP, length 170
+
+12:18:38.055054 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffeb:a64e: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3817:841b:1eeb:a64e, length 32
+
+12:18:38.804925 IP 192.168.1.10.54674 > 239.255.255.250.1900: UDP, length 170
+
+12:18:39.054776 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffeb:a64e: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3817:841b:1eeb:a64e, length 32
+
+12:18:40.177678 ARP, Request who-has 192.168.1.83 tell 192.168.1.1, length 46
+
+12:18:40.177693 ARP, Reply 192.168.1.83 is-at 08:00:27:66:d7:36 (oui Unknown), length 28
+
+12:18:40.361892 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffeb:a64e: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3817:841b:1eeb:a64e, length 32
+
+12:18:41.240294 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffbb:4392: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:f177:e66e:afbb:4392, length 32
+
+12:18:41.263155 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffc2:da29: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3024:53f2:77c2:da29, length 32
+
+12:18:42.134869 ARP, Request who-has 192.168.1.1 tell 192.168.1.83, length 28
+
+12:18:42.135409 ARP, Reply 192.168.1.1 is-at 08:93:56:72:e8:73 (oui Unknown), length 46
+
+12:18:42.144704 IP6 fe80::1 > 2001:4451:725:4200:a00:27ff:fe66:d736: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:a00:27ff:fe66:d736, length 32
+
+12:18:42.144732 IP6 2001:4451:725:4200:a00:27ff:fe66:d736 > fe80::1: ICMP6, neighbor advertisement, tgt is 2001:4451:725:4200:a00:27ff:fe66:d736, length 24
+
+12:18:42.144790 IP6 fe80::1 > 2001:4451:725:4200:a00:27ff:fe66:d736: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:a00:27ff:fe66:d736, length 32
+
+12:18:42.144790 IP6 fe80::1 > fe80::a00:27ff:fe66:d736: ICMP6, neighbor solicitation, who has fe80::a00:27ff:fe66:d736, length 32
+
+12:18:42.144790 IP6 fe80::1 > fe80::a00:27ff:fe66:d736: ICMP6, neighbor solicitation, who has fe80::a00:27ff:fe66:d736, length 32
+
+12:18:42.144790 IP6 fe80::1 > 2001:4451:725:4200:885e:5edf:4d37:d949: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:885e:5edf:4d37:d949, length 32
+
+12:18:42.144790 IP6 fe80::1 > 2001:4451:725:4200:885e:5edf:4d37:d949: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:885e:5edf:4d37:d949, length 32
+
+12:18:42.144791 IP6 fe80::1 > 2001:4451:725:4200:144a:d4c2:f948:9a57: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:144a:d4c2:f948:9a57, length 32
+
+12:18:42.144800 IP6 2001:4451:725:4200:a00:27ff:fe66:d736 > fe80::1: ICMP6, neighbor advertisement, tgt is 2001:4451:725:4200:a00:27ff:fe66:d736, length 24
+
+12:18:42.144809 IP6 fe80::a00:27ff:fe66:d736 > fe80::1: ICMP6, neighbor advertisement, tgt is fe80::a00:27ff:fe66:d736, length 24
+
+12:18:42.144894 IP6 fe80::a00:27ff:fe66:d736 > fe80::1: ICMP6, neighbor advertisement, tgt is fe80::a00:27ff:fe66:d736, length 24
+
+12:18:42.144945 IP6 fe80::1 > 2001:4451:725:4200:144a:d4c2:f948:9a57: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:144a:d4c2:f948:9a57, length 32
+
+12:18:42.144945 IP6 fe80::1 > 2001:4451:725:4200:b08:7b60:a0f5:2a6f: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:b08:7b60:a0f5:2a6f, length 32
+
+12:18:42.144945 IP6 fe80::1 > 2001:4451:725:4200:b08:7b60:a0f5:2a6f: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:b08:7b60:a0f5:2a6f, length 32
+
+12:18:42.144945 IP6 fe80::1 > 2001:4451:725:4200:1adf:28f8:fed:d1fa: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:1adf:28f8:fed:d1fa, length 32
+
+12:18:42.144945 IP6 fe80::1 > 2001:4451:725:4200:1adf:28f8:fed:d1fa: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:1adf:28f8:fed:d1fa, length 32
+
+12:18:42.144976 IP6 2001:4451:725:4200:1adf:28f8:fed:d1fa > fe80::1: ICMP6, neighbor advertisement, tgt is 2001:4451:725:4200:1adf:28f8:fed:d1fa, length 24
+
+12:18:42.144985 IP6 2001:4451:725:4200:1adf:28f8:fed:d1fa > fe80::1: ICMP6, neighbor advertisement, tgt is 2001:4451:725:4200:1adf:28f8:fed:d1fa, length 24
+
+12:18:42.233907 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffbb:4392: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:f177:e66e:afbb:4392, length 32
+
+12:18:42.259859 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffc2:da29: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3024:53f2:77c2:da29, length 32
+
+12:18:43.233600 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffbb:4392: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:f177:e66e:afbb:4392, length 32
+
+12:18:43.259648 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffc2:da29: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3024:53f2:77c2:da29, length 32
+
+12:18:44.263701 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffbb:4392: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:f177:e66e:afbb:4392, length 32
+
+12:18:44.289585 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffc2:da29: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3024:53f2:77c2:da29, length 32
+
+12:18:45.263031 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffbb:4392: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:f177:e66e:afbb:4392, length 32
+
+12:18:45.289049 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffc2:da29: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3024:53f2:77c2:da29, length 32
+
+12:18:46.262705 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffbb:4392: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:f177:e66e:afbb:4392, length 32
+
+12:18:46.289140 IP6 fe80::a93:56ff:fe72:e873 > ff02::1:ffc2:da29: ICMP6, neighbor solicitation, who has 2001:4451:725:4200:3024:53f2:77c2:da29, length 32
+
+12:18:47.254652 IP6 fe80::a00:27ff:fe66:d736 > fe80::1: ICMP6, neighbor solicitation, who has fe80::1, length 32
+
+12:18:47.255256 IP6 fe80::1 > fe80::a00:27ff:fe66:d736: ICMP6, neighbor advertisement, tgt is fe80::1, length 24
+
+12:18:59.314641 IP 192.168.1.38.mdns > mdns.mcast.net.mdns: 0 [3q] PTR (QM)? _rdlink._tcp.local. PTR (QM)? _companion-link._tcp.local. PTR (QM)? lb._dns-sd._udp.local. (80)
+
+12:18:59.315123 IP6 fe80::10d0:c1bd:8868:5df7.mdns > ff02::fb.mdns: 0 [3q] PTR (QM)? _rdlink._tcp.local. PTR (QM)? _companion-link._tcp.local. PTR (QM)? lb._dns-sd._udp.local. (80)
+
+12:18:59.835374 IP6 fe80::1 > ip6-allnodes: ICMP6, router advertisement, length 88
+
+12:18:59.846838 IP6 fe80::a00:27ff:fe66:d736 > ff02::16: HBH ICMP6, multicast listener report v2, 2 group record(s), length 48
+
+12:19:00.150675 IP6 fe80::a00:27ff:fe66:d736 > ff02::16: HBH ICMP6, multicast listener report v2, 2 group record(s), length 48
+
+12:19:47.607834 LLDP, length 46
+
+12:19:49.956407 LLDP, length 53
+
+^C
+
+222 packets captured
+
+222 packets received by filter
+
+0 packets dropped by kernel
+
+                                                                             
+
+┌──(imp3dance㉿imp3dance)-[~]
+
+└─$ nmap -sV scanme.nmap.org
+
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-05-18 12:20 +0800
+
+Nmap scan report for scanme.nmap.org (45.33.32.156)
+
+Host is up (0.16s latency).
+
+Other addresses for scanme.nmap.org (not scanned): 2600:3c01::f03c:91ff:fe18:bb2f
+
+Not shown: 995 closed tcp ports (reset)
+
+PORT      STATE    SERVICE    VERSION
+
+22/tcp    open     ssh        OpenSSH 6.6.1p1 Ubuntu 2ubuntu2.13 (Ubuntu Linux; protocol 2.0)
+
+25/tcp    filtered smtp
+
+80/tcp    open     http       Apache httpd 2.4.7 ((Ubuntu))
+
+9929/tcp  open     nping-echo Nping echo
+
+31337/tcp open     tcpwrapped
+
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+
+Nmap done: 1 IP address (1 host up) scanned in 12.51 seconds
+
+                                                                             
+
+┌──(imp3dance㉿imp3dance)-[~]
+
+└─$ 

@@ -1,0 +1,52 @@
+[PART 1: Identify Network Information]
+
+What is your IP address? Your IPv4 address is 192.168.1.83 (found under the inet line of the eth0 interface).
+
+What is the name of your network interface? eth0
+
+What is your default gateway? 192.168.1.1 (found in the ip route output).
+
+[PART 2: Test Network Connectivity]
+
+Did the request succeed? (Yes/No) Yes (The log shows 0% packet loss with 4 packets transmitted and 4 received).
+
+What is the average time? 5.070 ms (found in the rtt min/avg/max/mdev statistics).
+
+[PART 3: DNS and Network Path]
+
+What IP address is returned? 142.251.221.14 (IPv4) and 2404:6800:4017:804::200e (IPv6).
+
+How many hops does it take to reach Google? 10 hops (as seen in the final line of your traceroute output).
+
+[PART 4: Check Open Ports]
+
+List at least 2 open ports: Note: Your specific ss -tulnp log only captured one actively listening port on your machine. You should document exactly what your log shows to prove you read it correctly:
+Port 546
+
+What service is running on those ports? DHCPv6 client (Port 546 UDP is standard for IPv6 DHCP client-to-server communication).
+
+[PART 5: Network Scanning]
+
+What ports are open? 22/tcp, 80/tcp, 9929/tcp, 31337/tcp. (Note: Port 25 is marked as filtered, not open).
+
+What services are detected? ssh, http, nping-echo, and Elite.
+
+[PART 6: Packet Capture]
+
+What interface will you use? eth0 (Listed as interface #1 in your tcpdump -D output).
+
+What kind of traffic did you see? The capture captured DNS Reverse Lookups (PTR records), MDNS, ARP requests/replies, IPv6 ICMP Neighbor Solicitations, UDP SSDP (port 1900), and NTP (Network Time Protocol) traffic.
+
+Did you observe any IP addresses? Yes. Examples include 192.168.1.83 (your machine), 192.168.1.1 (the gateway), 192.168.1.10, and 192.168.1.38.
+
+BONUS CHALLENGE
+
+What additional information did you get? Adding the -sV flag provided specific service versions (e.g., OpenSSH 6.6.1p1 Ubuntu, Apache httpd 2.4.7) and operating system detection details (Linux kernel).
+
+PART 7: Focus Questions
+
+Why do some commands require sudo? Commands like tcpdump interact directly with the kernel to place the network interface card (NIC) into promiscuous mode, capturing traffic not explicitly destined for that machine. This requires elevated (root) administrative privileges to prevent unauthorized users from wiretapping the network.
+
+What is the importance of nmap in cybersecurity? It is the industry standard for network footprinting. It allows analysts to map the attack surface of a target by identifying live hosts, open ports, running services, and potential vulnerabilities before an adversary can exploit them.
+
+How can tcpdump help in monitoring attacks? It captures raw packet data directly from the wire. A SOC analyst can use this to perform deep packet inspection, identify malicious signatures, trace unauthorized lateral movement, or investigate data exfiltration in real-time.
